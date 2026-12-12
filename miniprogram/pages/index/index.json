@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "趣聚",
+  "navigationBarBackgroundColor": "#ffffff",
+  "navigationBarTextStyle": "black",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "backgroundColor": "#f5f6f8",
+  "onReachBottomDistance": 100
+}

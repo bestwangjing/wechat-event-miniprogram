@@ -1,0 +1,182 @@
+<!-- 发布活动 -->
+<view class="page">
+
+  <view class="px form-wrap">
+
+    <!-- 封面 -->
+    <view class="form-group">
+      <view class="group-pad">
+        <view class="group-label">活动封面 <text class="req">*</text></view>
+        <view class="uploader">
+          <view class="up-item" wx:if="{{form.cover}}">
+            <image class="up-img" src="{{form.cover}}" mode="aspectFill" bindtap="onPreviewCover" />
+            <view class="up-del" catchtap="onRemoveCover">✕</view>
+          </view>
+          <view class="up-add" wx:else bindtap="onChooseCover">
+            <text class="up-add-ico">＋</text>
+            <text class="up-add-txt">上传图片</text>
+          </view>
+        </view>
+        <view class="group-hint">建议尺寸 750×420，不超过 5MB</view>
+      </view>
+    </view>
+
+    <!-- 标题 + 分类 -->
+    <view class="form-group">
+      <view class="form-row">
+        <view class="form-label">标题 <text class="req">*</text></view>
+        <input
+          class="form-input"
+          value="{{form.title}}"
+          data-field="title"
+          bindinput="onInput"
+          placeholder="一句话说清这是什么活动"
+          placeholder-class="ph"
+          maxlength="80"
+        />
+      </view>
+      <view class="form-row form-col">
+        <view class="form-label">分类 <text class="req">*</text></view>
+        <view class="chips">
+          <view
+            wx:for="{{categories}}"
+            wx:key="key"
+            class="chip {{form.category === item.key ? 'on' : ''}}"
+            data-key="{{item.key}}"
+            bindtap="onSelectCategory"
+          >{{item.emoji}} {{item.name}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 地点与时间 -->
+    <view class="form-group">
+      <view class="form-row" bindtap="onChooseLocation">
+        <view class="form-label">地点 <text class="req">*</text></view>
+        <input
+          class="form-input"
+          value="{{form.locationName}}"
+          data-field="locationName"
+          bindinput="onInput"
+          placeholder="点击选择位置或手动输入"
+          placeholder-class="ph"
+          maxlength="100"
+        />
+        <text class="form-arrow">›</text>
+      </view>
+
+      <view class="form-row">
+        <view class="form-label">开始时间 <text class="req">*</text></view>
+        <picker
+          class="flex-1"
+          mode="date"
+          value="{{startDate}}"
+          start="{{todayDate}}"
+          bindchange="onStartDateChange"
+        >
+          <view class="picker-val {{startDate ? '' : 'ph'}}">{{startDate || '选择日期'}}</view>
+        </picker>
+        <picker
+          mode="time"
+          value="{{startTime}}"
+          bindchange="onStartTimeChange"
+        >
+          <view class="picker-val {{startTime ? '' : 'ph'}}">{{startTime || '选择时间'}}</view>
+        </picker>
+      </view>
+
+      <view class="form-row">
+        <view class="form-label">结束时间</view>
+        <picker
+          class="flex-1"
+          mode="date"
+          value="{{endDate}}"
+          start="{{startDate || todayDate}}"
+          bindchange="onEndDateChange"
+        >
+          <view class="picker-val {{endDate ? '' : 'ph'}}">{{endDate || '默认开始后 3 小时'}}</view>
+        </picker>
+        <picker
+          mode="time"
+          value="{{endTime}}"
+          bindchange="onEndTimeChange"
+        >
+          <view class="picker-val {{endTime ? '' : 'ph'}}">{{endTime || '选填'}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- 人数与费用 -->
+    <view class="form-group">
+      <view class="form-row">
+        <view class="form-label">人数上限 <text class="req">*</text></view>
+        <input
+          class="form-input"
+          value="{{form.capacity}}"
+          data-field="capacity"
+          bindinput="onInput"
+          type="number"
+          placeholder="如 20"
+          placeholder-class="ph"
+        />
+        <text class="form-unit">人</text>
+      </view>
+      <view class="form-row">
+        <view class="form-label">人均费用</view>
+        <input
+          class="form-input"
+          value="{{form.fee}}"
+          data-field="fee"
+          bindinput="onInput"
+          type="digit"
+          placeholder="0 表示免费"
+          placeholder-class="ph"
+        />
+        <text class="form-unit">元</text>
+      </view>
+      <view class="form-row">
+        <view class="form-label">详细地址</view>
+        <input
+          class="form-input"
+          value="{{form.address}}"
+          data-field="address"
+          bindinput="onInput"
+          placeholder="选填，方便参与者导航"
+          placeholder-class="ph"
+          maxlength="200"
+        />
+      </view>
+    </view>
+
+    <!-- 详情 -->
+    <view class="form-group">
+      <view class="form-row form-col">
+        <view class="form-label">活动详情 <text class="req">*</text></view>
+        <textarea
+          class="form-textarea"
+          value="{{form.description}}"
+          placeholder="介绍活动流程、集合方式、注意事项、需要带什么…"
+          placeholder-class="ph"
+          maxlength="5000"
+          auto-height
+          bindinput="onDescInput"
+        />
+        <view class="desc-count">{{descLen}} / 5000</view>
+      </view>
+    </view>
+
+    <view class="agreement">
+      发布即表示你已阅读并同意《活动发布规范》，请勿发布违法违规内容
+    </view>
+  </view>
+
+  <!-- 底部 -->
+  <view class="bottom-bar">
+    <button
+      class="btn btn-primary"
+      loading="{{submitting}}"
+      disabled="{{submitting}}"
+      bindtap="onSubmit"
+    >{{submitting ? '发布中…' : '发布活动'}}</button>
+  </view>
+</view>

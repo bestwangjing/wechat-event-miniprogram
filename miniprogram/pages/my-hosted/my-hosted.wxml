@@ -1,0 +1,62 @@
+<!-- 我发布的活动 -->
+<view class="page">
+  <view class="px list">
+
+    <block wx:if="{{loading && list.length === 0}}">
+      <view class="loading-wrap">加载中…</view>
+    </block>
+
+    <view wx:elif="{{!loading && list.length === 0}}" class="empty">
+      <view class="empty-ico">📋</view>
+      <view class="empty-txt">还没有发布过活动\n发起一场活动，认识同好</view>
+      <button class="btn btn-primary empty-btn" bindtap="onPublish">发布第一个活动</button>
+    </view>
+
+    <block wx:else>
+      <view class="mg-card" wx:for="{{list}}" wx:key="id">
+        <view class="mg-top" data-id="{{item.id}}" bindtap="onOpenEvent">
+          <image class="mg-cover" src="{{item.cover}}" mode="aspectFill" lazy-load />
+          <view class="flex-1">
+            <view class="mg-title ellipsis-2">{{item.title}}</view>
+            <view class="mg-sub">🕐 {{item.timeText}}</view>
+            <view class="mg-sub">📍 {{item.locationName}}</view>
+          </view>
+          <view class="tag {{item.statusCls}} mg-status">{{item.statusText}}</view>
+        </view>
+
+        <view class="mg-progress">
+          <view class="mg-count">
+            已报名 <text class="mg-num">{{item.joinedCount}}</text>
+            <text class="mg-cap">/{{item.capacity}}</text> 人
+          </view>
+          <view class="ava-row" wx:if="{{item.avatars.length}}">
+            <image
+              wx:for="{{item.avatars}}"
+              wx:for-item="a"
+              wx:key="*this"
+              class="ava-small"
+              src="{{a}}"
+              mode="aspectFill"
+            />
+            <view wx:if="{{item.joinedCount > 4}}" class="ava-more">+{{item.joinedCount - 4}}</view>
+          </view>
+        </view>
+
+        <view class="mg-bar">
+          <view class="mg-bar-item" data-id="{{item.id}}" bindtap="onViewJoiners">报名名单</view>
+          <view class="mg-bar-item" data-id="{{item.id}}" bindtap="onOpenEvent">查看活动</view>
+          <view class="mg-bar-item" data-id="{{item.id}}" bindtap="onEdit">编辑</view>
+          <view
+            wx:if="{{item.status !== 'cancelled'}}"
+            class="mg-bar-item danger"
+            data-id="{{item.id}}"
+            bindtap="onCancelEvent"
+          >取消活动</view>
+        </view>
+      </view>
+
+      <view wx:if="{{hasMore}}" class="loading-wrap">{{loading ? '加载中…' : '上拉加载更多'}}</view>
+      <view wx:else class="list-end">— 没有更多了 —</view>
+    </block>
+  </view>
+</view>

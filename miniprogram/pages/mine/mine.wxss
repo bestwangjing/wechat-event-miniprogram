@@ -1,0 +1,160 @@
+/* 我的 */
+
+.profile-hd {
+  background: linear-gradient(135deg, #07c160 0%, #05a352 100%);
+  padding: 40rpx 36rpx 100rpx;
+  position: relative;
+}
+.profile-hd::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 56rpx;
+  background: #f5f6f8;
+  border-radius: 36rpx 36rpx 0 0;
+}
+.profile-row {
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+.profile-ava-wrap {
+  flex-shrink: 0;
+  margin-right: 26rpx;
+}
+.profile-ava {
+  width: 116rpx;
+  height: 116rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255, 255, 255, 0.6);
+  background: #0a8f4d;
+}
+.profile-ava-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.22);
+}
+.ava-placeholder {
+  font-size: 40rpx;
+  color: #ffffff;
+  font-weight: 600;
+}
+.profile-name {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 8rpx;
+}
+.profile-sub {
+  font-size: 23rpx;
+  color: rgba(255, 255, 255, 0.85);
+}
+.login-btn {
+  height: 64rpx;
+  line-height: 64rpx;
+  padding: 0 40rpx;
+  border-radius: 32rpx;
+  background: rgba(255, 255, 255, 0.22);
+  border: 2rpx solid rgba(255, 255, 255, 0.55);
+  color: #ffffff;
+  font-size: 26rpx;
+}
+.flex-1 {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 统计 */
+.stat-card {
+  background: #ffffff;
+  border-radius: 24rpx;
+  margin: -68rpx 32rpx 0;
+  position: relative;
+  z-index: 3;
+  display: flex;
+  padding: 32rpx 0;
+  box-shadow: 0 4rpx 24rpx rgba(0, 0, 0, 0.06);
+}
+.stat-item {
+  flex: 1;
+  text-align: center;
+  position: relative;
+}
+.stat-item + .stat-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8rpx;
+  bottom: 8rpx;
+  width: 2rpx;
+  background: #ededed;
+}
+.stat-item:active {
+  opacity: 0.7;
+}
+.stat-num {
+  font-size: 38rpx;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.stat-lb {
+  font-size: 23rpx;
+  color: #888888;
+  margin-top: 8rpx;
+}
+
+/* 菜单 */
+.menu {
+  background: #ffffff;
+  border-radius: 24rpx;
+  margin: 24rpx 32rpx 0;
+  overflow: hidden;
+}
+.menu-row {
+  display: flex;
+  align-items: center;
+  padding: 30rpx 28rpx;
+  border-bottom: 2rpx solid #ededed;
+}
+.menu-row:last-child {
+  border-bottom: none;
+}
+.menu-row:active {
+  background: #fafafa;
+}
+.menu-ico {
+  font-size: 32rpx;
+  width: 44rpx;
+  text-align: left;
+  margin-right: 18rpx;
+}
+.menu-txt {
+  flex: 1;
+  font-size: 28rpx;
+  color: #1a1a1a;
+}
+.menu-badge {
+  background: #fa5151;
+  color: #ffffff;
+  font-size: 21rpx;
+  height: 34rpx;
+  line-height: 34rpx;
+  padding: 0 12rpx;
+  border-radius: 17rpx;
+  margin-right: 12rpx;
+}
+.menu-arrow {
+  color: #c8ccd2;
+  font-size: 30rpx;
+}
+
+.version {
+  text-align: center;
+  font-size: 22rpx;
+  color: #c0c4cc;
+  padding: 48rpx 0 40rpx;
+}

@@ -1,0 +1,49 @@
+<!-- 我的报名 -->
+<view class="page">
+  <view class="px list">
+
+    <block wx:if="{{loading && list.length === 0}}">
+      <view class="loading-wrap">加载中…</view>
+    </block>
+
+    <view wx:elif="{{!loading && list.length === 0}}" class="empty">
+      <view class="empty-ico">🎫</view>
+      <view class="empty-txt">还没有报名任何活动\n去首页看看有什么好玩的</view>
+      <button class="btn btn-primary empty-btn" bindtap="onGoHome">去逛逛</button>
+    </view>
+
+    <block wx:else>
+      <view class="my-card" wx:for="{{list}}" wx:key="id">
+        <view class="my-top" data-id="{{item.id}}" bindtap="onOpenEvent">
+          <image class="my-cover" src="{{item.cover}}" mode="aspectFill" lazy-load />
+          <view class="flex-1">
+            <view class="my-title ellipsis-2">{{item.title}}</view>
+            <view class="my-meta">
+              <text class="my-meta-ico">🕐</text>
+              <text>{{item.timeText}}</text>
+            </view>
+            <view class="my-meta">
+              <text class="my-meta-ico">📍</text>
+              <text class="ellipsis">{{item.locationName}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="my-foot">
+          <view class="tag {{item.statusCls}}">{{item.statusText}}</view>
+          <view class="my-btns">
+            <button class="btn btn-ghost btn-sm" data-id="{{item.id}}" bindtap="onOpenEvent">查看详情</button>
+            <button
+              wx:if="{{item.status !== 'end' && item.status !== 'cancelled'}}"
+              class="btn btn-danger btn-sm"
+              data-id="{{item.id}}"
+              bindtap="onCancel"
+            >取消报名</button>
+          </view>
+        </view>
+      </view>
+
+      <view wx:if="{{hasMore}}" class="loading-wrap">{{loading ? '加载中…' : '上拉加载更多'}}</view>
+      <view wx:else class="list-end">— 没有更多了 —</view>
+    </block>
+  </view>
+</view>

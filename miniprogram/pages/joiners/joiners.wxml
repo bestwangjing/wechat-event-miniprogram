@@ -1,0 +1,45 @@
+<!-- 报名名单（发起人可见） -->
+<view class="page">
+
+  <!-- 活动信息头 -->
+  <view class="head" wx:if="{{event}}">
+    <view class="head-title ellipsis-2">{{event.title}}</view>
+    <view class="head-sub">
+      共 <text class="head-num">{{total}}</text> 人报名 · 名额上限 {{event.capacity}} 人
+    </view>
+    <view class="head-bar">
+      <view class="head-bar-fill" style="width: {{percent}}%"></view>
+    </view>
+  </view>
+
+  <block wx:if="{{loading && items.length === 0}}">
+    <view class="loading-wrap">加载中…</view>
+  </block>
+
+  <view wx:elif="{{!loading && items.length === 0}}" class="empty">
+    <view class="empty-ico">👥</view>
+    <view class="empty-txt">还没有人报名\n可以分享给朋友邀请他们参加</view>
+  </view>
+
+  <block wx:else>
+    <view class="joiner-list">
+      <view class="joiner-row" wx:for="{{items}}" wx:key="id">
+        <view class="joiner-idx">{{index + 1}}</view>
+        <image class="joiner-ava" src="{{item.avatar}}" mode="aspectFill" />
+        <view class="flex-1">
+          <view class="joiner-nm">
+            {{item.nickname}}
+            <text wx:if="{{item.isMe}}" class="me-tag">我</text>
+          </view>
+          <view class="joiner-tm">报名于 {{item.joinedAtText}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="foot-tip">按报名时间排序，共 {{total}} 人</view>
+
+    <view class="px" style="padding-bottom: 40rpx;">
+      <button class="btn btn-outline" bindtap="onShare">分享活动给别人</button>
+    </view>
+  </block>
+</view>

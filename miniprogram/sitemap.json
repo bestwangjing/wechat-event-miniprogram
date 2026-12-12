@@ -1,0 +1,33 @@
+{
+  "desc": "关于本文件的更多信息，请参考文档 https://developers.weixin.qq.com/miniprogram/dev/framework/sitemap.html",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "pages/index/index"
+    },
+    {
+      "action": "allow",
+      "page": "pages/detail/detail"
+    },
+    {
+      "action": "disallow",
+      "page": "pages/mine/mine"
+    },
+    {
+      "action": "disallow",
+      "page": "pages/publish/publish"
+    },
+    {
+      "action": "disallow",
+      "page": "pages/my-joined/my-joined"
+    },
+    {
+      "action": "disallow",
+      "page": "pages/my-hosted/my-hosted"
+    },
+    {
+      "action": "disallow",
+      "page": "pages/joiners/joiners"
+    }
+  ]
+}

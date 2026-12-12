@@ -1,0 +1,79 @@
+<!-- 我的 -->
+<view class="page">
+
+  <!-- 头部 -->
+  <view class="profile-hd">
+    <view class="profile-row">
+      <view class="profile-ava-wrap" bindtap="onEditProfile">
+        <image wx:if="{{user.avatar}}" class="profile-ava" src="{{user.avatar}}" mode="aspectFill" />
+        <view wx:else class="profile-ava profile-ava-empty">
+          <text class="ava-placeholder">{{loggedIn ? '我' : '?'}}</text>
+        </view>
+      </view>
+      <view class="flex-1">
+        <view class="profile-name">{{loggedIn ? user.nickname : '未登录'}}</view>
+        <view class="profile-sub">{{loggedIn ? '微信用户 · 已授权' : '登录后即可报名和发起活动'}}</view>
+      </view>
+      <view wx:if="{{!loggedIn}}" class="login-btn" bindtap="onLogin">登录</view>
+    </view>
+  </view>
+
+  <!-- 统计 -->
+  <view class="stat-card">
+    <view class="stat-item" data-type="joined" bindtap="onOpenMyJoined">
+      <view class="stat-num">{{loggedIn ? stats.joined : '—'}}</view>
+      <view class="stat-lb">我报名的</view>
+    </view>
+    <view class="stat-item" data-type="hosted" bindtap="onOpenMyHosted">
+      <view class="stat-num">{{loggedIn ? stats.hosted : '—'}}</view>
+      <view class="stat-lb">我发布的</view>
+    </view>
+    <view class="stat-item" data-type="received" bindtap="onOpenMyHosted">
+      <view class="stat-num">{{loggedIn ? stats.received : '—'}}</view>
+      <view class="stat-lb">收到报名</view>
+    </view>
+  </view>
+
+  <!-- 功能入口 -->
+  <view class="menu">
+    <view class="menu-row" bindtap="onOpenMyJoined">
+      <text class="menu-ico">🎫</text>
+      <text class="menu-txt">我的报名</text>
+      <view wx:if="{{stats.joined > 0}}" class="menu-badge">{{stats.joined}}</view>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-row" bindtap="onOpenMyHosted">
+      <text class="menu-ico">📋</text>
+      <text class="menu-txt">我发布的活动</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-row" bindtap="onPublish">
+      <text class="menu-ico">➕</text>
+      <text class="menu-txt">发布新活动</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="menu">
+    <view class="menu-row" bindtap="onOpenFavs">
+      <text class="menu-ico">⭐</text>
+      <text class="menu-txt">我的收藏</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-row" bindtap="onAbout">
+      <text class="menu-ico">ℹ</text>
+      <text class="menu-txt">关于趣聚</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <view wx:if="{{loggedIn}}" class="menu">
+    <view class="menu-row" bindtap="onLogout">
+      <text class="menu-ico">↩</text>
+      <text class="menu-txt t-danger">退出登录</text>
+    </view>
+  </view>
+
+  <view class="version">趣聚 v1.0.0</view>
+  <view class="safe-bottom"></view>
+</view>

@@ -1,0 +1,119 @@
+<!-- 首页：搜索 + 分类 + 活动流 -->
+<view class="page">
+
+  <!-- 搜索 -->
+  <view class="search-bar">
+    <view class="search-inner">
+      <text class="search-ico">🔍</text>
+      <input
+        class="search-input"
+        value="{{keyword}}"
+        placeholder="搜索活动、地点或关键词"
+        placeholder-class="search-ph"
+        confirm-type="search"
+        bindconfirm="onSearch"
+        bindinput="onKeywordInput"
+      />
+      <text wx:if="{{keyword}}" class="search-clear" bindtap="onClearKeyword">✕</text>
+    </view>
+  </view>
+
+  <!-- 分类 -->
+  <scroll-view class="cat-scroll" scroll-x enable-flex show-scrollbar="{{false}}">
+    <view
+      wx:for="{{categories}}"
+      wx:key="key"
+      class="chip {{category === item.key ? 'on' : ''}}"
+      data-key="{{item.key}}"
+      bindtap="onSelectCategory"
+    >{{item.name}}</view>
+  </scroll-view>
+
+  <!-- 头图 -->
+  <view class="banner">
+    <view class="banner-txt">
+      <view class="banner-title">发现同城的精彩</view>
+      <view class="banner-sub">{{upcomingCount}} 个活动正在报名中 · 一起去玩吧</view>
+    </view>
+  </view>
+
+  <!-- 活动列表 -->
+  <view class="list px">
+    <!-- 骨架 -->
+    <block wx:if="{{loading && list.length === 0}}">
+      <view wx:for="{{[1,2,3]}}" wx:key="*this" class="skeleton-card">
+        <view class="skeleton-cover"></view>
+        <view class="skeleton-line w70"></view>
+        <view class="skeleton-line w40"></view>
+      </view>
+    </block>
+
+    <!-- 空态 -->
+    <view wx:elif="{{!loading && list.length === 0}}" class="empty">
+      <view class="empty-ico">🗓</view>
+      <view class="empty-txt">没有找到符合条件的活动\n换个分类或关键词试试</view>
+      <button class="btn btn-primary empty-btn" bindtap="onReset">看看全部活动</button>
+    </view>
+
+    <!-- 正常 -->
+    <block wx:else>
+      <view
+        wx:for="{{list}}"
+        wx:key="id"
+        class="ev-card"
+        data-id="{{item.id}}"
+        bindtap="onOpenEvent"
+        hover-class="ev-card-hover"
+        hover-stay-time="60"
+      >
+        <view class="ev-cover">
+          <image class="ev-img" src="{{item.cover}}" mode="aspectFill" lazy-load />
+          <view class="ev-tag">{{item.categoryName}}</view>
+          <view class="tag {{item.statusCls}} ev-status">{{item.statusText}}</view>
+        </view>
+        <view class="ev-body">
+          <view class="ev-title ellipsis-2">{{item.title}}</view>
+          <view class="ev-meta">
+            <view class="ev-meta-row">
+              <text class="ev-meta-ico">🕐</text>
+              <text>{{item.timeText}}</text>
+            </view>
+            <view class="ev-meta-row">
+              <text class="ev-meta-ico">📍</text>
+              <text class="ellipsis">{{item.locationName}}</text>
+            </view>
+          </view>
+          <view class="ev-foot">
+            <view class="ev-host">
+              <image class="ev-host-ava" src="{{item.host.avatar}}" mode="aspectFill" />
+              <text class="ellipsis">{{item.host.nickname}}</text>
+            </view>
+            <view class="ev-right">
+              <view class="ava-row" wx:if="{{item.avatars.length}}">
+                <image
+                  wx:for="{{item.avatars}}"
+                  wx:for-item="a"
+                  wx:key="*this"
+                  class="ava-small"
+                  src="{{a}}"
+                  mode="aspectFill"
+                />
+              </view>
+              <text class="ev-count {{item.status === 'full' ? 'full' : ''}}">
+                {{item.joinedCount}}/{{item.capacity}}
+              </text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view wx:if="{{hasMore}}" class="loading-wrap">{{loading ? '加载中…' : '上拉加载更多'}}</view>
+      <view wx:else class="list-end">— 没有更多了 —</view>
+    </block>
+  </view>
+
+  <!-- 悬浮发布按钮 -->
+  <view class="fab" bindtap="onPublish">
+    <text class="fab-ico">＋</text>
+  </view>
+</view>

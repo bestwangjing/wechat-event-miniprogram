@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "我发布的活动",
+  "navigationBarBackgroundColor": "#ffffff",
+  "navigationBarTextStyle": "black",
+  "enablePullDownRefresh": true,
+  "onReachBottomDistance": 100
+}
