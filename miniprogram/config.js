@@ -1,21 +1,22 @@
 /**
  * 全局配置
  *
- * 五个环境，改 `ENV` 切换：
+ * 四个环境，改 `ENV` 切换：
  *
- *  - 'prod'    ✅ 正式环境：HTTPS 已备案域名，唯一能上真机/体验版/正式版的档位
- *  - 'https'   同 prod，备用别名
+ *  - 'prod'    ✅ 正式环境：HTTPS 备案域名，真机/体验版/正式版唯一可用档位
  *  - 'server'  云服务器 IP 直连（HTTP，仅供开发者工具调试，真机不通）
  *  - 'lan'     本机局域网 IP（手机和电脑同一 WiFi，临时调试）
  *  - 'dev'     本机 localhost（开发者工具模拟器）
  *
  * 微信要求 request 合法域名必须是 HTTPS + ICP 备案，否则真机一律拒绝。
+ * 后台需把 https://need-mechaine.top 填入「服务器域名 → request 合法域名」。
  */
 const ENV = 'prod'; // 'prod' | 'server' | 'lan' | 'dev'
 
 const CONFIG = {
   // ✅ 正式环境：走 caddy 反代，HTTPS + 备案域名
-  // 后端实际在 127.0.0.1:3000，caddy 把 /quju/* 剥掉前缀后转发
+  // 后端实际在 127.0.0.1:3000，caddy 匹配 /quju/* 后剥掉前缀转发
+  // 注意：域名根路径属于另一个项目，小程序接口必须带 /quju 前缀
   prod: {
     baseUrl: 'https://need-mechaine.top/quju/api',
   },
