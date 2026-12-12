@@ -75,7 +75,8 @@ async function bootstrap(): Promise<void> {
     process.exit(1);
   }
 
-  const server = app.listen(config.port, () => {
+  // 显式绑定 0.0.0.0：默认只绑 :: 时，部分云环境的安全组 / 反向代理走 IPv4 会连不上
+  const server = app.listen(config.port, '0.0.0.0', () => {
     console.log('');
     console.log('  趣聚 · 后端服务已启动');
     console.log(`  环境：${config.nodeEnv}`);
