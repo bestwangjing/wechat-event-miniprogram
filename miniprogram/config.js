@@ -1,18 +1,20 @@
 /**
  * 全局配置
  *
- * 三种调试场景对应三个地址，改 `ENV` 即可切换：
+ * 四种调试场景对应四个地址，改 `ENV` 即可切换：
  *
- *  - 'lan'  手机真机预览：必须用电脑的局域网 IP（手机和电脑连同一个 WiFi）
- *           查 IP：Windows 执行 ipconfig，找 IPv4 地址
- *  - 'dev'  微信开发者工具模拟器：可以用 localhost
- *           工具里要勾选「详情 → 本地设置 → 不校验合法域名」
- *  - 'prod' 正式上线：已备案的 HTTPS 域名
- *           小程序后台「开发管理 → 开发设置 → 服务器域名」配置 request 合法域名
+ *  - 'server' 已部署的云服务器（腾讯云 CVM + 远程 MySQL）
+ *  - 'lan'    手机真机预览连本机后端的局域网 IP（手机和电脑同一个 WiFi）
+ *  - 'dev'    微信开发者工具模拟器连本机 localhost
+ *  - 'prod'   正式上线：已备案的 HTTPS 域名
  */
-const ENV = 'lan'; // 'lan' | 'dev' | 'prod'
+const ENV = 'server'; // 'server' | 'lan' | 'dev' | 'prod'
 
 const CONFIG = {
+  // 已部署的云服务器（IP 直连，无需域名备案，但不能用于小程序正式发布）
+  server: {
+    baseUrl: 'http://129.211.62.7:3000/api',
+  },
   // 真机调试用电脑局域网 IP，手机和电脑必须在同一个 WiFi
   lan: {
     baseUrl: 'http://192.168.2.5:3000/api',
@@ -21,6 +23,8 @@ const CONFIG = {
   dev: {
     baseUrl: 'http://localhost:3000/api',
   },
+  // 正式上线：必须是已备案的 HTTPS 域名
+  // 小程序后台「开发管理 → 开发设置 → 服务器域名」配置 request 合法域名
   prod: {
     baseUrl: 'https://your-domain.com/api',
   },
