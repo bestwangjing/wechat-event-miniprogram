@@ -23,54 +23,6 @@ function getDb(): any {
 }
 
 /* ------------------------------------------------------------
-   建表（SQLite 方言，从 MySQL schema 手工改写）
-   ------------------------------------------------------------ */
-function createTables() {
-  const db = getDb();
-  db.exec(`
-    CREATE TABLE users (
-      id TEXT PRIMARY KEY,
-      openid TEXT NOT NULL UNIQUE,
-      unionid TEXT,
-      nickname TEXT NOT NULL DEFAULT '',
-      avatar TEXT NOT NULL DEFAULT '',
-      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-    );
-    CREATE TABLE events (
-      id TEXT PRIMARY KEY,
-      host_id TEXT NOT NULL,
-      title TEXT NOT NULL,
-      cover TEXT NOT NULL DEFAULT '',
-      category TEXT NOT NULL,
-      location_name TEXT NOT NULL,
-      address TEXT NOT NULL DEFAULT '',
-      latitude REAL,
-      longitude REAL,
-      start_time TEXT NOT NULL,
-      end_time TEXT NOT NULL,
-      capacity INTEGER NOT NULL DEFAULT 0,
-      joined_count INTEGER NOT NULL DEFAULT 0,
-      fee INTEGER NOT NULL DEFAULT 0,
-      description TEXT NOT NULL,
-      status TEXT NOT NULL DEFAULT 'published',
-      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-      updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-    );
-    CREATE TABLE enrollments (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      event_id TEXT NOT NULL,
-      user_id TEXT NOT NULL,
-      status TEXT NOT NULL DEFAULT 'joined',
-      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-      updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-      UNIQUE(event_id, user_id)
-    );
-    CREATE INDEX idx_ev_status_start ON events(status, start_time);
-    CREATE INDEX idx_en_event_status ON enrollments(event_id, status);
-  `);
-}
-
-/* ------------------------------------------------------------
    测试驱动
    ------------------------------------------------------------ */
 /** 必须先设好环境变量再加载 db 与路由（动态 import 保证顺序） */
@@ -138,7 +90,6 @@ function check(name: string, condition: boolean, extra?: unknown) {
 
 async function main() {
   await bootstrap();
-  createTables();
   await listen();
 
   console.log(`\n趣聚后端自测（SQLite 内存库）  ${base}\n`);
