@@ -1,13 +1,23 @@
 /**
  * 全局配置
- * 开发阶段：baseUrl 指向本机后端，并在微信开发者工具里勾选
- *          「详情 → 本地设置 → 不校验合法域名」
- * 上线前：改成已备案的 HTTPS 域名，并在小程序后台
- *        「开发管理 → 开发设置 → 服务器域名」里配置 request 合法域名
+ *
+ * 三种调试场景对应三个地址，改 `ENV` 即可切换：
+ *
+ *  - 'lan'  手机真机预览：必须用电脑的局域网 IP（手机和电脑连同一个 WiFi）
+ *           查 IP：Windows 执行 ipconfig，找 IPv4 地址
+ *  - 'dev'  微信开发者工具模拟器：可以用 localhost
+ *           工具里要勾选「详情 → 本地设置 → 不校验合法域名」
+ *  - 'prod' 正式上线：已备案的 HTTPS 域名
+ *           小程序后台「开发管理 → 开发设置 → 服务器域名」配置 request 合法域名
  */
-const ENV = 'dev'; // dev | prod
+const ENV = 'lan'; // 'lan' | 'dev' | 'prod'
 
 const CONFIG = {
+  // 真机调试用电脑局域网 IP，手机和电脑必须在同一个 WiFi
+  lan: {
+    baseUrl: 'http://192.168.2.5:3000/api',
+  },
+  // 开发者工具模拟器用 localhost
   dev: {
     baseUrl: 'http://localhost:3000/api',
   },
