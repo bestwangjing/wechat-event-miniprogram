@@ -88,6 +88,48 @@ JWT_SECRET=随便一串长随机字符串
 
 服务起来后访问 `http://localhost:3000/api/health` 确认状态。
 
+### 一键启动
+
+```bash
+# Windows：双击 server/start.bat
+# macOS / Linux / Git Bash：
+bash server/start.sh
+```
+
+脚本会自动装依赖、缺 `.env` 时从模板创建、然后起服务。
+
+### 本地开发用 mock 登录
+
+没有微信 appid 时，`WX_MOCK_LOGIN=true` 下登录不校验真实微信身份，直接用 code 登录：
+
+| code 填什么 | 登录成谁 |
+|---|---|
+| `seed_me` | 林小野（种子数据里的普通用户） |
+| `seed_101` | 周末骑行club（发布了 2 个活动，可看报名名单） |
+| `seed_103` | 城市读书会（发布读书会活动） |
+| 任意其他字符串 | 自动创建新用户 |
+
+```bash
+# 拿 token
+curl -X POST http://localhost:3000/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"code":"seed_101"}'
+
+# 带 token 调受保护接口
+curl http://localhost:3000/api/events/me/stats \
+  -H "Authorization: Bearer <上一步返回的 token>"
+```
+
+### 导入演示数据
+
+```bash
+cd server
+npm run db:seed
+```
+
+会清空三张业务表后重新写入 12 个用户、7 个活动、25 条报名记录，覆盖
+「报名中 / 已满员 / 已结束 / 已取消」四种状态。
+
 ### 2. 小程序
 
 1. 用微信开发者工具打开 `miniprogram/` 目录

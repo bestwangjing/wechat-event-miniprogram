@@ -51,9 +51,15 @@ app.use(errorHandler);
 async function bootstrap(): Promise<void> {
   checkConfig();
 
+  const useSqlite = (process.env.DB_DRIVER || '').toLowerCase() === 'sqlite';
+
   try {
     await pingDatabase();
-    console.log(`[数据库] 已连接 ${config.db.host}:${config.db.port}/${config.db.database}`);
+    if (useSqlite) {
+      console.log(`[数据库] SQLite 文件库：${process.env.SQLITE_FILE || ':memory:'}`);
+    } else {
+      console.log(`[数据库] 已连接 ${config.db.host}:${config.db.port}/${config.db.database}`);
+    }
   } catch (e) {
     console.error('[数据库] 连接失败：', (e as Error).message);
     console.error('请检查 .env 中的 DB_* 配置，或先执行 npm run db:init');
@@ -64,6 +70,7 @@ async function bootstrap(): Promise<void> {
     console.log('');
     console.log('  趣聚 · 后端服务已启动');
     console.log(`  环境：${config.nodeEnv}`);
+    console.log(`  数据库：${useSqlite ? 'SQLite（本地自测）' : 'MySQL'}`);
     console.log(`  地址：http://localhost:${config.port}`);
     console.log(`  健康检查：http://localhost:${config.port}/api/health`);
     console.log(`  微信登录：${config.wx.appid ? '真实模式' : 'mock 模式'}`);

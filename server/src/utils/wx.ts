@@ -30,6 +30,11 @@ export async function code2Session(code: string): Promise<WxSession> {
 
   const canReal = !!(config.wx.appid && config.wx.secret);
   if (!canReal && config.wx.mockLogin) {
+    // mock 模式：如果 code 本身就是一个已知 openid（如种子数据里的 seed_me / seed_101），
+    // 直接用它，方便本地切换身份调试；否则按哈希派生稳定 openid。
+    if (/^seed_[a-z0-9_]+$/i.test(code) || /^mock_[a-f0-9]+$/i.test(code)) {
+      return { openid: code, mock: true };
+    }
     const hash = crypto.createHash('sha256').update(`mock:${code}`).digest('hex').slice(0, 28);
     return { openid: `mock_${hash}`, mock: true };
   }
