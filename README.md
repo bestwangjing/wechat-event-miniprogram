@@ -86,7 +86,16 @@ JWT_SECRET=随便一串长随机字符串
 `.env` 里设 `DB_DRIVER=sqlite`，然后 `npm run dev`，会自动建表并用 SQLite 文件库跑起来。
 仅用于本地自测，**不要用于生产**。
 
-服务起来后访问 `http://localhost:3000/api/health` 确认状态。
+服务起来后：
+
+| 地址 | 内容 |
+|---|---|
+| `http://localhost:3000/docs` | **接口文档页**（浏览器直接打开，可搜索、可试发请求） |
+| `http://localhost:3000/` | 自动跳转到文档页 |
+| `http://localhost:3000/docs/json` | 接口清单 JSON，可用于生成 SDK |
+| `http://localhost:3000/api/health` | 健康检查 |
+
+文档页支持：按分组浏览、搜索接口、展开看参数表、复制请求体、粘贴 token 后直接点「发送」试调接口。
 
 ### 一键启动
 

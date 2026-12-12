@@ -5,6 +5,7 @@ import { pingDatabase } from './db';
 import { authRouter } from './routes/auth.routes';
 import { eventRouter } from './routes/event.routes';
 import { uploadRouter } from './routes/upload.routes';
+import { docsRouter } from './docs/docs.routes';
 import {
   errorHandler, notFoundHandler, requestLogger, gracefulShutdown,
 } from './middleware/common';
@@ -44,6 +45,14 @@ app.get('/api/health', async (_req, res) => {
 app.use('/api/auth', authRouter);
 app.use('/api/events', eventRouter);
 app.use('/api/upload', uploadRouter);
+
+// 接口文档
+app.use('/docs', docsRouter);
+
+// 根路径直接跳文档，避免看到 404
+app.get('/', (_req, res) => {
+  res.redirect('/docs');
+});
 
 app.use(notFoundHandler);
 app.use(errorHandler);
