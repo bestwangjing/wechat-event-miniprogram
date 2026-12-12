@@ -24,18 +24,19 @@ async function seedSqlite(): Promise<void> {
     process.exit(1);
   }
 
+  // 用 Node 内置 node:sqlite，不需要编译原生模块
   // eslint-disable-next-line @typescript-eslint/no-var-requires
-  const Database = require('better-sqlite3');
+  const { DatabaseSync } = require('node:sqlite');
   // eslint-disable-next-line @typescript-eslint/no-var-requires
   const { ensureSqliteSchema } = require('../db.sqlite.schema');
 
   const file = process.env.SQLITE_FILE || './local-dev.db';
-  const db = new Database(file);
-  db.pragma('foreign_keys = OFF');
+  const db = new DatabaseSync(file);
+  db.exec('PRAGMA foreign_keys = OFF');
 
   ensureSqliteSchema({ db });
   db.exec(fs.readFileSync(sqlPath, 'utf8'));
-  db.pragma('foreign_keys = ON');
+  db.exec('PRAGMA foreign_keys = ON');
 
   const u = db.prepare('SELECT COUNT(*) AS c FROM users').get().c;
   const e = db.prepare('SELECT COUNT(*) AS c FROM events').get().c;

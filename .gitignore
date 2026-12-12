@@ -42,3 +42,5 @@ uploads/
 # 遗留的测试数据库
 dev.sqlite
 dev.sqlite-*
+*.genie
+.wbapp_*.genie
