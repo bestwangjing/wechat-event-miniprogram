@@ -1,0 +1,31 @@
+# 依赖
+node_modules/
+dist/
+build/
+
+# 环境变量
+.env
+.env.local
+.env.*.local
+
+# 日志
+*.log
+npm-debug.log*
+logs/
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# 微信开发者工具
+project.private.config.json
+miniprogram_npm/
+
+# 上传的临时图片
+tmp/
+uploads/

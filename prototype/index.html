@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>趣聚 · 微信小程序高保真原型</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="stage">
+
+  <!-- ===== 左侧说明面板 ===== -->
+  <aside class="side">
+    <div class="brand">
+      <div class="logo">趣聚</div>
+      <div class="brand-txt">
+        <h1>趣聚 · 活动发布与报名</h1>
+        <p>微信小程序 · 高保真交互原型 v1.0</p>
+      </div>
+    </div>
+
+    <div class="side-block">
+      <h3>页面导航</h3>
+      <div class="navlist" id="navlist"></div>
+    </div>
+
+    <div class="side-block">
+      <h3>交互说明</h3>
+      <ul class="tips">
+        <li>手机内所有卡片、按钮、Tab 均可点击</li>
+        <li>「我的」页顶部可模拟登录 / 退出登录</li>
+        <li>「我的报名」中可取消报名</li>
+        <li>「活动管理」可查看参与者名单</li>
+      </ul>
+    </div>
+
+    <div class="side-block">
+      <h3>角色切换</h3>
+      <div class="role-switch" id="roleSwitch">
+        <button class="role-btn active" data-role="user">普通用户</button>
+        <button class="role-btn" data-role="host">活动发布者</button>
+        <button class="role-btn" data-role="guest">未登录游客</button>
+      </div>
+    </div>
+
+    <div class="side-block">
+      <h3>状态提示</h3>
+      <div class="state-hint" id="stateHint">当前：未登录游客 · 可浏览活动列表</div>
+    </div>
+  </aside>
+
+  <!-- ===== 手机模拟器 ===== -->
+  <main class="phone-wrap">
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="statusbar">
+        <span id="clock">9:41</span>
+        <span class="sb-right">●●● WiFi 100%</span>
+      </div>
+
+      <!-- 导航栏 -->
+      <div class="navbar" id="navbar">
+        <span class="nav-back" id="navBack">‹</span>
+        <span class="nav-title" id="navTitle">趣聚</span>
+        <span class="nav-capsule">··· ⊙</span>
+      </div>
+
+      <!-- 内容区 -->
+      <div class="screen" id="screen"></div>
+
+      <!-- 底部 TabBar -->
+      <div class="tabbar" id="tabbar">
+        <div class="tab active" data-tab="home">
+          <span class="tab-ico">⌂</span><span>首页</span>
+        </div>
+        <div class="tab" data-tab="mine">
+          <span class="tab-ico">☺</span><span>我的</span>
+        </div>
+      </div>
+
+      <div class="homebar"></div>
+      <div class="toast" id="toast"></div>
+    </div>
+  </main>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
