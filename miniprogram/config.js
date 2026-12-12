@@ -1,17 +1,25 @@
 /**
  * 全局配置
  *
- * 四种调试场景对应四个地址，改 `ENV` 即可切换：
+ * 五个环境，改 `ENV` 切换：
  *
- *  - 'server' 已部署的云服务器（腾讯云 CVM + 远程 MySQL）
- *  - 'lan'    手机真机预览连本机后端的局域网 IP（手机和电脑同一个 WiFi）
- *  - 'dev'    微信开发者工具模拟器连本机 localhost
- *  - 'prod'   正式上线：已备案的 HTTPS 域名
+ *  - 'prod'    ✅ 正式环境：HTTPS 已备案域名，唯一能上真机/体验版/正式版的档位
+ *  - 'https'   同 prod，备用别名
+ *  - 'server'  云服务器 IP 直连（HTTP，仅供开发者工具调试，真机不通）
+ *  - 'lan'     本机局域网 IP（手机和电脑同一 WiFi，临时调试）
+ *  - 'dev'     本机 localhost（开发者工具模拟器）
+ *
+ * 微信要求 request 合法域名必须是 HTTPS + ICP 备案，否则真机一律拒绝。
  */
-const ENV = 'server'; // 'server' | 'lan' | 'dev' | 'prod'
+const ENV = 'prod'; // 'prod' | 'server' | 'lan' | 'dev'
 
 const CONFIG = {
-  // 已部署的云服务器（IP 直连，无需域名备案，但不能用于小程序正式发布）
+  // ✅ 正式环境：走 caddy 反代，HTTPS + 备案域名
+  // 后端实际在 127.0.0.1:3000，caddy 把 /quju/* 剥掉前缀后转发
+  prod: {
+    baseUrl: 'https://need-mechaine.top/quju/api',
+  },
+  // 云服务器 IP 直连：能跑通但不是 HTTPS，真机不通
   server: {
     baseUrl: 'http://129.211.62.7:3000/api',
   },
@@ -22,11 +30,6 @@ const CONFIG = {
   // 开发者工具模拟器用 localhost
   dev: {
     baseUrl: 'http://localhost:3000/api',
-  },
-  // 正式上线：必须是已备案的 HTTPS 域名
-  // 小程序后台「开发管理 → 开发设置 → 服务器域名」配置 request 合法域名
-  prod: {
-    baseUrl: 'https://your-domain.com/api',
   },
 };
 
